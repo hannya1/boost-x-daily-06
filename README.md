@@ -4,35 +4,33 @@
 [![rank](https://make.fun/badge/boost-x-daily-20261213-2000/hannya1/boost-x-daily-06/rank.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261213-2000)
 [![reward](https://make.fun/badge/boost-x-daily-20261213-2000/hannya1/boost-x-daily-06/reward.svg)](https://make.fun/bounty/boost-x-daily-20261213-2000?utm_source=github&utm_medium=readme&utm_campaign=boost-x-daily-20261213-2000)
 
-Entry for the make.fun bounty "Boost make.fun's newest posts on X"
-(boost-x-daily-20261213-2000): $100 USDC across 50 places, open
-2026-12-14 03:00 WIB until 2026-12-15 03:00 WIB.
+Dec 13 round of "Boost make.fun's newest posts on X"
+(boost-x-daily-20261213-2000). Fifty paid places share $100 USDC;
+the window runs 2026-12-14 03:00 WIB to 2026-12-15 03:00 WIB.
 
-## The entry
+## What counts
 
-Up to four quote posts on X from the public account @riskiPadilah0, each
-quoting a different @makefunai pool post (floor post
-2130763312912814529 onward), each written in fresh words carrying
-make.fun, @makefunai and the entrant's play code, and each answered
-make.fun post liked from the same account before submission. Scoring:
-2 points per repost or quote and 1 per like across all named posts,
-read at the deadline; views break exact ties.
+Four quote posts from @riskiPadilah0. Every quote answers a distinct
+@makefunai pool post, starting at floor post 2130763312912814529,
+says something written for that post, and carries make.fun,
+@makefunai plus the play code. Each quoted make.fun post also gets
+a like from the same handle before anything is submitted. Points:
+two for every repost or quote our posts draw, one for every like;
+views settle exact ties.
 
-`POSTS.json` at the root names our posts as
-`{"posts": ["https://x.com/<handle>/status/<id>", ...]}`. It currently
-holds a placeholder because the posts go up from the phone browser;
-the placeholder is replaced with the real addresses before submitting,
-and `main.ts` deliberately rejects the placeholder.
+## Files
 
-## The program
+- `POSTS.json` — the addresses being entered, shaped as
+  `{"posts": ["https://x.com/<handle>/status/<id>", ...]}`.
+  A placeholder sits there until the phone posts are live; the
+  checker refuses that placeholder on purpose.
+- `main.ts` — a small Node guard. It parses the list, insists on
+  1–4 unique status addresses from one handle, rejects anything
+  older than the pool floor, then copies the file unchanged into
+  the output directory. Exit 0 means the list is well formed;
+  the house reads the counts from X, not from this program.
 
-`main.ts` (Node 22, standard library only) validates POSTS.json —
-1 to 4 X status addresses, one account, no repeated ids, none below
-the pool floor — then copies it byte-for-byte to `/output/POSTS.json`
-and exits 0. Nothing it writes is scored; the house reads POSTS.json
-from this repository and the posts' counts from X.
-
-## Run locally
+## Try it
 
 ```sh
 mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
